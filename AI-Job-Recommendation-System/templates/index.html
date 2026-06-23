@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Job Recommendation System</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+<h1>AI Job Recommendation System</h1>
+<form method="POST">
+<label>Enter your skills (comma separated):</label><br>
+<textarea name="skills" rows="5" cols="60" placeholder="Python, Flask, Machine Learning"></textarea><br>
+<button type="submit">Find Jobs</button>
+</form>
+
+{% if recommendations %}
+<h2>Recommended Jobs</h2>
+<table>
+<tr><th>Job Title</th><th>Company</th><th>Skills</th><th>Match %</th></tr>
+{% for job in recommendations %}
+<tr>
+<td>{{ job.title }}</td>
+<td>{{ job.company }}</td>
+<td>{{ job.skills }}</td>
+<td>{{ "%.2f"|format(job.match_score) }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+</div>
+</body>
+</html>
